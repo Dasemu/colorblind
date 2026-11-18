@@ -1,0 +1,50 @@
+schema = 2
+id = "io.github.dasemu.colorblind"
+name = "Colour vision simulator"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+source = "https://github.com/Dasemu/colorblind"
+summary = "Shows how an image looks with protanopia, deuteranopia, tritanopia or achromatopsia"
+apps = ["effectcraft", "photocraft"]
+
+[[contribution]]
+id = "colorblind"
+kind = "effect"
+contract = "raster.filter@1.0"
+label = "Colour vision simulator"
+category = "Color"
+module = "colorblind.wasm"
+permissions = []
+
+[contribution.form]
+schema = 1
+key = "colorblind"
+title = "Colour vision simulator"
+
+[contribution.form.preview]
+enabled = true
+compare = true
+
+[[contribution.form.params]]
+key = "kind"
+label = "Simulate"
+[contribution.form.params.kind]
+type = "choice"
+default = "deuteranopia"
+options = [
+  { id = "protanopia", label = "Protanopia (red)" },
+  { id = "deuteranopia", label = "Deuteranopia (green)" },
+  { id = "tritanopia", label = "Tritanopia (blue)" },
+  { id = "achromatopsia", label = "Achromatopsia (no colour)" },
+]
+
+[[contribution.form.params]]
+key = "severity"
+label = "Severity"
+unit = "percent"
+help = "100 % is the full deficiency; lower values are milder forms (approximated)."
+[contribution.form.params.kind]
+type = "range"
+default = 100
+min = 0
+max = 100
